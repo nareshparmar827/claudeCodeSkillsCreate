@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Launchly — Build Faster, Ship Smarter</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:  '#f0f4ff',
+              100: '#dce6ff',
+              500: '#4f6ef7',
+              600: '#3b55e6',
+              700: '#2d42c7',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    html { scroll-behavior: smooth; }
+    .gradient-hero {
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    }
+    .card-hover {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(79, 110, 247, 0.15);
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="font-sans bg-white text-gray-900 antialiased">
+
+  <!-- ====== NAVBAR ====== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/80 backdrop-blur border-b border-gray-100">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 font-bold text-xl text-brand-600">
+        <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="#4f6ef7"/>
+          <path d="M10 22L16 10L22 22H18L16 17L14 22H10Z" fill="white"/>
+        </svg>
+        Launchly
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+        <a href="#features" class="hover:text-brand-600 transition-colors">Features</a>
+        <a href="#how-it-works" class="hover:text-brand-600 transition-colors">How it Works</a>
+        <a href="#testimonials" class="hover:text-brand-600 transition-colors">Testimonials</a>
+        <a href="#pricing" class="hover:text-brand-600 transition-colors">Pricing</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="#" class="hidden md:block text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">Log in</a>
+        <a href="#" class="text-sm font-semibold bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-lg transition-colors">Get Started Free</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== HERO ====== -->
+  <section class="gradient-hero relative overflow-hidden pt-32 pb-24 text-white">
+    <!-- Blobs -->
+    <div class="blob w-96 h-96 bg-brand-500 top-[-80px] left-[-80px]"></div>
+    <div class="blob w-80 h-80 bg-purple-500 bottom-[-40px] right-[-60px]"></div>
+
+    <div class="max-w-4xl mx-auto px-6 text-center relative">
+      <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-6">
+        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+        Now in Public Beta
+      </span>
+      <h1 class="text-5xl md:text-6xl font-extrabold leading-tight mb-6">
+        Build products<br/>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-100 to-purple-300">10x faster</span>
+      </h1>
+      <p class="text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-10 leading-relaxed">
+        Launchly gives indie makers, startups, and agencies everything they need to ship landing pages, dashboards, and full web apps — without the setup overhead.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-600 text-white font-semibold px-7 py-3.5 rounded-xl text-base transition-colors shadow-lg shadow-brand-500/40">
+          Start for Free
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a href="#how-it-works" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-7 py-3.5 rounded-xl text-base transition-colors">
+          See how it works
+        </a>
+      </div>
+      <p class="mt-5 text-sm text-white/40">No credit card required · Free forever plan available</p>
+
+      <!-- Hero Image / Dashboard Preview -->
+      <div class="mt-16 relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/50">
+        <div class="bg-gray-900 flex items-center gap-2 px-5 py-3.5 border-b border-white/10">
+          <span class="w-3 h-3 rounded-full bg-red-400"></span>
+          <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+          <span class="w-3 h-3 rounded-full bg-green-400"></span>
+          <span class="ml-4 text-xs text-white/30 font-mono">dashboard.launchly.io</span>
+        </div>
+        <div class="bg-gray-950 p-6 grid grid-cols-3 gap-4 text-left">
+          <div class="col-span-1 space-y-3">
+            <div class="bg-white/5 rounded-lg p-3 flex items-center gap-3">
+              <div class="w-8 h-8 rounded-md bg-brand-500/30 flex items-center justify-center">
+                <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l9-9 9 9M5 10v9a1 1 0 001 1h4v-5h4v5h4a1 1 0 001-1v-9"/></svg>
+              </div>
+              <span class="text-xs text-white/60">Dashboard</span>
+            </div>
+            <div class="bg-white/5 rounded-lg p-3 flex items-center gap-3">
+              <div class="w-8 h-8 rounded-md bg-purple-500/30 flex items-center justify-center">
+                <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+              </div>
+              <span class="text-xs text-white/60">Projects</span>
+            </div>
+            <div class="bg-brand-500/20 rounded-lg p-3 flex items-center gap-3 border border-brand-500/30">
+              <div class="w-8 h-8 rounded-md bg-brand-500/40 flex items-center justify-center">
+                <svg class="w-4 h-4 text-brand-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              </div>
+              <span class="text-xs text-white font-medium">Analytics</span>
+            </div>
+          </div>
+          <div class="col-span-2 space-y-4">
+            <div class="grid grid-cols-3 gap-3">
+              <div class="bg-white/5 rounded-lg p-4">
+                <p class="text-xs text-white/40 mb-1">Total Users</p>
+                <p class="text-xl font-bold text-white">12,483</p>
+                <p class="text-xs text-green-400 mt-1">+18.2% this week</p>
+              </div>
+              <div class="bg-white/5 rounded-lg p-4">
+                <p class="text-xs text-white/40 mb-1">Revenue</p>
+                <p class="text-xl font-bold text-white">$48.2K</p>
+                <p class="text-xs text-green-400 mt-1">+9.4% this week</p>
+              </div>
+              <div class="bg-white/5 rounded-lg p-4">
+                <p class="text-xs text-white/40 mb-1">Conversion</p>
+                <p class="text-xl font-bold text-white">3.72%</p>
+                <p class="text-xs text-red-400 mt-1">-0.3% this week</p>
+              </div>
+            </div>
+            <div class="bg-white/5 rounded-lg p-4">
+              <p class="text-xs text-white/40 mb-3">Traffic Overview</p>
+              <div class="flex items-end gap-1.5 h-16">
+                <div class="flex-1 bg-brand-500/40 rounded-t" style="height:40%"></div>
+                <div class="flex-1 bg-brand-500/40 rounded-t" style="height:55%"></div>
+                <div class="flex-1 bg-brand-500/40 rounded-t" style="height:35%"></div>
+                <div class="flex-1 bg-brand-500/40 rounded-t" style="height:70%"></div>
+                <div class="flex-1 bg-brand-500/40 rounded-t" style="height:60%"></div>
+                <div class="flex-1 bg-brand-500 rounded-t" style="height:90%"></div>
+                <div class="flex-1 bg-brand-500/40 rounded-t" style="height:75%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== LOGOS ====== -->
+  <section class="py-14 border-b border-gray-100">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+      <p class="text-sm font-medium text-gray-400 mb-8 uppercase tracking-widest">Trusted by teams at</p>
+      <div class="flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
+        <span class="text-2xl font-extrabold text-gray-200 tracking-tight">Notion</span>
+        <span class="text-2xl font-extrabold text-gray-200 tracking-tight">Linear</span>
+        <span class="text-2xl font-extrabold text-gray-200 tracking-tight">Vercel</span>
+        <span class="text-2xl font-extrabold text-gray-200 tracking-tight">Stripe</span>
+        <span class="text-2xl font-extrabold text-gray-200 tracking-tight">Figma</span>
+        <span class="text-2xl font-extrabold text-gray-200 tracking-tight">Supabase</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FEATURES ====== -->
+  <section id="features" class="py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-sm font-semibold text-brand-500 uppercase tracking-widest">Features</span>
+        <h2 class="text-4xl font-extrabold mt-2 mb-4">Everything you need to ship</h2>
+        <p class="text-gray-500 max-w-xl mx-auto">Stop stitching tools together. Launchly gives you the full stack for building, launching, and growing your product.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <!-- Feature Card -->
+        <div class="card-hover border border-gray-100 rounded-2xl p-7 bg-white">
+          <div class="w-12 h-12 rounded-xl bg-brand-50 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-brand-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Lightning Fast Builds</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Deploy in seconds with our zero-config pipeline. No DevOps knowledge required — just push and go live.</p>
+        </div>
+
+        <div class="card-hover border border-gray-100 rounded-2xl p-7 bg-white">
+          <div class="w-12 h-12 rounded-xl bg-purple-50 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-purple-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Drag & Drop Builder</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Design beautiful pages without writing a single line of CSS. Over 200 components ready to use out of the box.</p>
+        </div>
+
+        <div class="card-hover border border-gray-100 rounded-2xl p-7 bg-white">
+          <div class="w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Built-in Analytics</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Track every visitor, conversion, and revenue metric from a single dashboard. No third-party integrations needed.</p>
+        </div>
+
+        <div class="card-hover border border-gray-100 rounded-2xl p-7 bg-white">
+          <div class="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Auth & Payments</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">User authentication, subscriptions, and one-time payments — pre-wired and production-ready from day one.</p>
+        </div>
+
+        <div class="card-hover border border-gray-100 rounded-2xl p-7 bg-white">
+          <div class="w-12 h-12 rounded-xl bg-cyan-50 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-cyan-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Edge CDN Hosting</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Your pages served from 30+ global edge locations. Sub-100ms load times, anywhere in the world.</p>
+        </div>
+
+        <div class="card-hover border border-gray-100 rounded-2xl p-7 bg-white">
+          <div class="w-12 h-12 rounded-xl bg-pink-50 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-pink-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">API & Integrations</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Connect to any tool via REST or webhooks. Native integrations with Zapier, Slack, Notion, and 50+ more.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== HOW IT WORKS ====== -->
+  <section id="how-it-works" class="py-24 bg-gray-50">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-sm font-semibold text-brand-500 uppercase tracking-widest">How it Works</span>
+        <h2 class="text-4xl font-extrabold mt-2 mb-4">From idea to live in 3 steps</h2>
+        <p class="text-gray-500 max-w-xl mx-auto">No setup headaches. Just build, configure, and launch.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-10 relative">
+        <div class="hidden md:block absolute top-8 left-[calc(16.66%+1rem)] right-[calc(16.66%+1rem)] h-0.5 bg-gradient-to-r from-brand-200 via-brand-400 to-brand-200"></div>
+
+        <div class="text-center">
+          <div class="w-16 h-16 rounded-full bg-brand-500 text-white font-bold text-xl flex items-center justify-center mx-auto mb-5 shadow-lg shadow-brand-500/30 relative z-10">1</div>
+          <h3 class="font-bold text-lg mb-2">Pick a Template</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Choose from 80+ professionally designed templates for SaaS, portfolios, agencies, and more.</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 rounded-full bg-brand-500 text-white font-bold text-xl flex items-center justify-center mx-auto mb-5 shadow-lg shadow-brand-500/30 relative z-10">2</div>
+          <h3 class="font-bold text-lg mb-2">Customize Everything</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Drag, drop, and edit with your brand colors, copy, and images. What you see is exactly what goes live.</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 rounded-full bg-brand-500 text-white font-bold text-xl flex items-center justify-center mx-auto mb-5 shadow-lg shadow-brand-500/30 relative z-10">3</div>
+          <h3 class="font-bold text-lg mb-2">Publish Instantly</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Hit publish and your page is live on a global CDN within seconds. Custom domains included.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== TESTIMONIALS ====== -->
+  <section id="testimonials" class="py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-sm font-semibold text-brand-500 uppercase tracking-widest">Testimonials</span>
+        <h2 class="text-4xl font-extrabold mt-2 mb-4">Loved by builders worldwide</h2>
+        <p class="text-gray-500 max-w-xl mx-auto">Join thousands of founders and developers who ship faster with Launchly.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <div class="card-hover border border-gray-100 rounded-2xl p-7 bg-white">
+          <div class="flex gap-1 mb-4">
+            <svg class="w-4 h-4 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed mb-5">"We went from zero to paying customers in under a week. Launchly removed all the friction. I genuinely can't imagine shipping without it."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-400 to-purple-500 flex items-center justify-center text-white text-sm font-bold">A</div>
+            <div>
+              <p class="text-sm font-semibold">Alex Rivera</p>
+              <p class="text-xs text-gray-400">Founder, Stackwise</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-hover border border-gray-100 rounded-2xl p-7 bg-white">
+          <div class="flex gap-1 mb-4">
+            <svg class="w-4 h-4 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed mb-5">"Our agency uses Launchly for every client project. We've cut delivery time by 60% and clients are happier than ever with the results."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-green-400 to-cyan-500 flex items-center justify-center text-white text-sm font-bold">S</div>
+            <div>
+              <p class="text-sm font-semibold">Sara Chen</p>
+              <p class="text-xs text-gray-400">Creative Director, Pixel & Co.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-hover border border-gray-100 rounded-2xl p-7 bg-white">
+          <div class="flex gap-1 mb-4">
+            <svg class="w-4 h-4 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed mb-5">"The analytics alone are worth it. I finally know exactly where my users drop off and can run A/B tests without needing a data team."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-orange-400 to-pink-500 flex items-center justify-center text-white text-sm font-bold">M</div>
+            <div>
+              <p class="text-sm font-semibold">Marcus Obi</p>
+              <p class="text-xs text-gray-400">Indie Maker, Solo SaaS</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PRICING ====== -->
+  <section id="pricing" class="py-24 bg-gray-50">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-sm font-semibold text-brand-500 uppercase tracking-widest">Pricing</span>
+        <h2 class="text-4xl font-extrabold mt-2 mb-4">Simple, honest pricing</h2>
+        <p class="text-gray-500 max-w-xl mx-auto">Start free, scale when you're ready. No surprise fees.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8 items-start">
+
+        <!-- Starter -->
+        <div class="bg-white border border-gray-200 rounded-2xl p-8">
+          <h3 class="font-bold text-lg mb-1">Starter</h3>
+          <p class="text-gray-400 text-sm mb-5">For individuals exploring ideas</p>
+          <div class="flex items-end gap-1 mb-6">
+            <span class="text-4xl font-extrabold">$0</span>
+            <span class="text-gray-400 mb-1">/month</span>
+          </div>
+          <a href="#" class="block text-center border border-gray-200 hover:border-brand-500 hover:text-brand-600 font-semibold py-3 rounded-xl text-sm transition-colors mb-7">Get Started Free</a>
+          <ul class="space-y-3 text-sm text-gray-600">
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>3 published pages</li>
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>1,000 visitors/month</li>
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Basic analytics</li>
+            <li class="flex items-center gap-2 text-gray-300"><svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>Custom domain</li>
+            <li class="flex items-center gap-2 text-gray-300"><svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>A/B testing</li>
+          </ul>
+        </div>
+
+        <!-- Pro (highlighted) -->
+        <div class="bg-brand-500 text-white rounded-2xl p-8 shadow-xl shadow-brand-500/30 relative">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-full">Most Popular</div>
+          <h3 class="font-bold text-lg mb-1">Pro</h3>
+          <p class="text-white/60 text-sm mb-5">For growing products & teams</p>
+          <div class="flex items-end gap-1 mb-6">
+            <span class="text-4xl font-extrabold">$29</span>
+            <span class="text-white/60 mb-1">/month</span>
+          </div>
+          <a href="#" class="block text-center bg-white text-brand-600 hover:bg-brand-50 font-semibold py-3 rounded-xl text-sm transition-colors mb-7">Start Free Trial</a>
+          <ul class="space-y-3 text-sm text-white/80">
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-white flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Unlimited pages</li>
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-white flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>50,000 visitors/month</li>
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-white flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Advanced analytics</li>
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-white flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Custom domain</li>
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-white flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>A/B testing</li>
+          </ul>
+        </div>
+
+        <!-- Agency -->
+        <div class="bg-white border border-gray-200 rounded-2xl p-8">
+          <h3 class="font-bold text-lg mb-1">Agency</h3>
+          <p class="text-gray-400 text-sm mb-5">For teams shipping at scale</p>
+          <div class="flex items-end gap-1 mb-6">
+            <span class="text-4xl font-extrabold">$99</span>
+            <span class="text-gray-400 mb-1">/month</span>
+          </div>
+          <a href="#" class="block text-center bg-gray-900 hover:bg-gray-800 text-white font-semibold py-3 rounded-xl text-sm transition-colors mb-7">Contact Sales</a>
+          <ul class="space-y-3 text-sm text-gray-600">
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Everything in Pro</li>
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Unlimited visitors</li>
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>10 team members</li>
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>White-label</li>
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Priority support</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CTA ====== -->
+  <section class="py-24 bg-gradient-to-br from-brand-600 to-purple-700 text-white text-center relative overflow-hidden">
+    <div class="blob w-96 h-96 bg-white top-[-100px] left-[-100px]"></div>
+    <div class="blob w-72 h-72 bg-purple-300 bottom-[-60px] right-[-60px]"></div>
+    <div class="max-w-2xl mx-auto px-6 relative">
+      <h2 class="text-4xl md:text-5xl font-extrabold mb-5 leading-tight">Ready to launch<br/>your next project?</h2>
+      <p class="text-white/70 text-lg mb-10">Join 12,000+ builders already using Launchly to ship faster and grow smarter.</p>
+      <a href="#" class="inline-flex items-center gap-2 bg-white text-brand-600 hover:bg-brand-50 font-bold px-8 py-4 rounded-xl text-base transition-colors shadow-lg">
+        Get Started — It's Free
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+      <p class="mt-4 text-sm text-white/40">No credit card · Free forever plan · Cancel anytime</p>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="bg-gray-950 text-gray-400 py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-10 mb-12">
+        <div class="col-span-1">
+          <a href="#" class="flex items-center gap-2 font-bold text-xl text-white mb-3">
+            <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+              <rect width="32" height="32" rx="8" fill="#4f6ef7"/>
+              <path d="M10 22L16 10L22 22H18L16 17L14 22H10Z" fill="white"/>
+            </svg>
+            Launchly
+          </a>
+          <p class="text-sm leading-relaxed">The fastest way to build, launch, and grow your web product.</p>
+        </div>
+        <div>
+          <p class="text-white font-semibold text-sm mb-4">Product</p>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#" class="hover:text-white transition-colors">Features</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Pricing</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Changelog</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Roadmap</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-white font-semibold text-sm mb-4">Resources</p>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#" class="hover:text-white transition-colors">Documentation</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Templates</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Status</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-white font-semibold text-sm mb-4">Company</p>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#" class="hover:text-white transition-colors">About</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Privacy</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+        <p>© 2026 Launchly, Inc. All rights reserved.</p>
+        <div class="flex items-center gap-5">
+          <a href="#" class="hover:text-white transition-colors">Twitter</a>
+          <a href="#" class="hover:text-white transition-colors">GitHub</a>
+          <a href="#" class="hover:text-white transition-colors">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
